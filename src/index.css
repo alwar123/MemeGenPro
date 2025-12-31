@@ -1,0 +1,367 @@
+/* VARIABLES & RESET */
+:root {
+  --bg-dark: #0f0c29;
+  --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --accent: #ff00cc;
+  --accent-gradient: linear-gradient(45deg, #ff00cc, #333399);
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-gradient);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  overflow: hidden;
+  height: 100vh;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* SCROLLBAR */
+/* SCROLLBAR - TEMPLATES ONLY */
+.template-grid::-webkit-scrollbar {
+  width: 12px;
+}
+
+.template-grid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.template-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.template-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* MAIN LAYOUT */
+.studio {
+  display: grid;
+  grid-template-columns: 260px 320px 1fr;
+  height: 100vh;
+  backdrop-filter: blur(10px);
+}
+
+/* PANELS (Left & Middle) */
+.template-grid,
+.editor {
+  background: var(--glass-bg);
+  border-right: 1px solid var(--glass-border);
+  backdrop-filter: blur(4px);
+  padding: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Prevent horizontal scrollbar */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Hide scrollbar for editor but allow scrolling */
+.editor::-webkit-scrollbar {
+  display: none;
+}
+
+.editor {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* REUSABLE UI ELEMENTS */
+h2,
+h3 {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  display: block;
+}
+
+input[type="text"],
+input[type="number"],
+.text-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(255, 0, 204, 0.2);
+}
+
+/* BUTTONS */
+.add-btn,
+button {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.add-btn:hover,
+button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.add-btn.primary {
+  background: linear-gradient(45deg, #37a210, #2a7a0c);
+  border: none;
+}
+
+.add-btn.primary:hover {
+  box-shadow: 0 0 20px rgba(55, 162, 16, 0.4);
+}
+
+/* IMAGES */
+.template-thumb {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 0;
+  transition: transform 0.2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.template-thumb:hover {
+  transform: scale(1.02);
+  border-color: var(--accent);
+}
+
+/* CANVAS AREA */
+.canvas {
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  position: relative;
+}
+
+.meme-area {
+  position: relative;
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.meme-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 4px;
+}
+
+/* MEME TEXT */
+.meme-text {
+  position: absolute;
+  color: white;
+  font-weight: 900;
+  font-family: Impact;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
+  cursor: move;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.meme-text:hover {
+  text-shadow: 0 0 10px red;
+  /* Highlight on hover to show interactivity */
+}
+
+/* TEXT CONTROLS */
+.text-control-panel {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--glass-border);
+}
+
+/* AI & EXTRAS */
+.ai-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+/* FONT PICKER */
+.font-select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  border: 1px solid var(--glass-border);
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.font-select option {
+  background: #222;
+  color: white;
+}
+
+/* STICKER GRID */
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sticker-item {
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.sticker-item:hover {
+  transform: scale(1.2) rotate(5deg);
+}
+
+/* WATERMARK */
+.watermark {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px black;
+}
+
+/* CONFETTI CANVAS (Hidden usually, handled by JS library mostly but just in case) */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* BASE STYLES FIXES */
+.range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  /* Fixing Lint */
+  width: 100%;
+  height: 6px;
+  background: rgba(216, 38, 38, 0.6);
+  border-radius: 5px;
+  outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+/* FLOATING TOOLBAR */
+.canvas-toolbar {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  /* Center in the canvas pane, though pane is flexible. Ideally relative to .canvas */
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+  background: rgba(15, 12, 41, 0.85);
+  /* Dark background matching theme */
+  padding: 12px 24px;
+  border-radius: 50px;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.canvas-toolbar:hover {
+  background: rgba(15, 12, 41, 0.95);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Adjust Canvas to accommodate floating toolbar if needed, 
+   but since it's floating, just ensure .canvas doesn't clip it if we use position:absolute relative to canvas */
+.canvas {
+  position: relative;
+  overflow: hidden;
+  /* Ensure zoomed image doesn't spill out of the right panel completely */
+}
+
+/* STICKER CONTROLS */
+.sticker-container .sticker-delete-btn {
+  display: none;
+}
+
+.sticker-container:hover .sticker-delete-btn {
+  display: flex;
+}
